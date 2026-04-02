@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+.vscode/
+
+backend/target/
+backend/jdk17_dir/
+backend/maven_dir/
+backend/*.zip
+
+frontend/node_modules/
+frontend/dist/
+
+*.log
+Thumbs.db
+.DS_Store

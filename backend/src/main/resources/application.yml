@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: devinearch-backend
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:devinearch}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # Flyway handles schema creation
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  mail:
+    host: ${SPRING_MAIL_HOST:}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SPRING_MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${SPRING_MAIL_STARTTLS_ENABLE:true}
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+jwt:
+  secret: ${JWT_SECRET}
+  expirationMs: 86400000 # 24 hours
+
+twilio:
+  account_sid: ${TWILIO_ACCOUNT_SID:}
+  auth_token: ${TWILIO_AUTH_TOKEN:}
+  phone_number: ${TWILIO_PHONE_NUMBER:}
+
+app:
+  super-admin:
+    enabled: ${SUPER_ADMIN_ENABLED:false}
+    workspace: ${SUPER_ADMIN_WORKSPACE:}
+    tenant-name: ${SUPER_ADMIN_TENANT_NAME:}
+    diocese-name: ${SUPER_ADMIN_DIOCESE_NAME:}
+    church-name: ${SUPER_ADMIN_CHURCH_NAME:}
+    branch-name: ${SUPER_ADMIN_BRANCH_NAME:}
+    username: ${SUPER_ADMIN_USERNAME:}
+    email: ${SUPER_ADMIN_EMAIL:}
+    password: ${SUPER_ADMIN_PASSWORD:}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+
+notifications:
+  processing-delay-ms: ${NOTIFICATION_PROCESSING_DELAY_MS:30000}
+  email:
+    from-address: ${NOTIFICATION_EMAIL_FROM:}
+
+finance:
+  automation:
+    processing-delay-ms: ${FINANCE_AUTOMATION_PROCESSING_DELAY_MS:60000}
+
+logging:
+  level:
+    com.churchdevinearch: INFO
+    org.springframework.security: INFO
+    org.springframework.web: INFO

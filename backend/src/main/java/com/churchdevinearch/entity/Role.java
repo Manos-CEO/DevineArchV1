@@ -1,0 +1,16 @@
+package com.churchdevinearch.entity;
+
+public enum Role {
+    ROLE_SUPER_ADMIN,
+    ROLE_BISHOP,
+    ROLE_DIOCESE_ADMIN,
+    ROLE_CHURCH_ADMIN,
+    ROLE_ADMIN,
+    ROLE_PASTOR,
+    ROLE_SECRETARY,
+    ROLE_TREASURER,
+    ROLE_COMMITTEE_MEMBER,
+    ROLE_VOLUNTEER,
+    ROLE_MEMBER,
+    ROLE_GUEST
+}
